@@ -1,0 +1,24 @@
+{% if pagination %}
+  <div class="content-section py-3 px-4 mb-4 d-flex flex-column flex-lg-row gap-3 justify-content-between align-items-lg-center">
+    <div>
+      {% if pagination.total %}
+        <p class="mb-1 fw-semibold">{{ pagination.total }} posts found</p>
+        <p class="mb-0 text-body-secondary">
+          Showing {{ pagination.start_item }}-{{ pagination.end_item }} of {{ pagination.total }}
+        </p>
+      {% else %}
+        <p class="mb-0 text-body-secondary">No posts found.</p>
+      {% endif %}
+    </div>
+
+    {% if pagination.has_next %}
+      <button type="button"
+              id="show-more-posts"
+              class="btn btn-outline-primary"
+              data-next-page="{{ pagination.page + 1 }}"
+              data-limit="{{ pagination.limit }}">
+        Show more posts
+      </button>
+    {% endif %}
+  </div>
+{% endif %}

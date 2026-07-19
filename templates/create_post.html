@@ -1,0 +1,62 @@
+{# ─────────────────────────────────────────────────────────────────────────────
+   create_post.html — New post form page.
+   
+   HOW THIS WORKS:
+   1. This renders a form with Title, Content, and a User ID field.
+   2. JavaScript sends a POST request with JSON to /api/posts.
+   3. The API validates everything via Pydantic (PostCreate schema).
+   4. On success, JS redirects to the new post's page.
+   
+   AUTH TODO: When you add authentication:
+   - REMOVE the "Author" field entirely.
+   - The server will get the user_id from the session/JWT token.
+   - Update PostCreate schema to remove user_id (server sets it).
+   - Only show this page to logged-in users (redirect to /login otherwise).
+   ───────────────────────────────────────────────────────────────────────────── #}
+{% extends "layout.html" %}
+{% block content %}
+
+<section class="content-section form-card py-4 px-4 mb-4">
+  <div class="form-header mb-4">
+    <h1 class="form-title">Write a New Post</h1>
+    <p class="text-body-secondary">Share your thoughts with the community</p>
+  </div>
+
+  <form id="create-post-form" novalidate>
+
+    {# ── Title Field ── #}
+    <div class="mb-3">
+      <label for="title" class="form-label fw-semibold">Title</label>
+      <input type="text"
+             class="form-control form-control-lg"
+             id="title"
+             name="title"
+             placeholder="Give your post a title"
+             minlength="1"
+             maxlength="100"
+             required>
+    </div>
+
+    {# ── Content Field ── #}
+    <div class="mb-4">
+      <label for="content" class="form-label fw-semibold">Content</label>
+      <textarea class="form-control"
+                id="content"
+                name="content"
+                rows="8"
+                placeholder="Write your post content here..."
+                minlength="1"
+                required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg w-100">
+      Publish Post
+    </button>
+  </form>
+</section>
+
+<script src="{{ url_for('static', path='js/forms.js') }}"></script>
+<script>
+  initCreatePostForm();
+</script>
+{% endblock content %}

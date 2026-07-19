@@ -1,0 +1,70 @@
+{# ─────────────────────────────────────────────────────────────────────────────
+   edit_post.html — Edit an existing post.
+   
+   HOW THIS WORKS:
+   1. The server passes the "post" object to this template via Jinja2.
+   2. The form fields are PRE-FILLED with the post's current values.
+   3. JavaScript sends a PATCH request (not PUT) to /api/posts/{id}.
+   4. PATCH = "update only the fields I'm sending". PUT = "replace everything".
+   
+   AUTH TODO: When you add authentication:
+   - Only the post's author should be able to access this page.
+   - In the page route (main.py), check: if current_user.id != post.user_id → 403.
+   - In the API endpoint, also verify ownership before allowing the update.
+   ───────────────────────────────────────────────────────────────────────────── #}
+{% extends "layout.html" %}
+{% block content %}
+
+<section class="content-section form-card py-4 px-4 mb-4">
+  <div class="form-header mb-4">
+    <h1 class="form-title">Edit Post</h1>
+    <p class="text-body-secondary">
+      Editing: <strong>{{ post.title }}</strong>
+    </p>
+  </div>
+
+  <form id="edit-post-form" novalidate>
+
+    {# ── Title Field — Pre-filled with the current title ── #}
+    <div class="mb-3">
+      <label for="title" class="form-label fw-semibold">Title</label>
+      <input type="text"
+             class="form-control form-control-lg"
+             id="title"
+             name="title"
+             value="{{ post.title }}"
+             minlength="1"
+             maxlength="100"
+             required>
+    </div>
+
+    {# ── Content Field — Pre-filled with the current content ── #}
+    <div class="mb-3">
+      <label for="content" class="form-label fw-semibold">Content</label>
+      <textarea class="form-control"
+                id="content"
+                name="content"
+                rows="8"
+                minlength="1"
+                required>{{ post.content }}</textarea>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary btn-lg flex-grow-1">
+        Save Changes
+      </button>
+      <a href="{{ url_for('post_detail', post_id=post.id) }}"
+         class="btn btn-outline-secondary btn-lg">
+        Cancel
+      </a>
+    </div>
+  </form>
+</section>
+
+<script src="{{ url_for('static', path='js/forms.js') }}"></script>
+<script>
+  // Pass the post ID so the JS knows which post to PATCH.
+  // The {{ post.id }} is replaced by Jinja2 with the actual number.
+  initEditPostForm({{ post.id }});
+</script>
+{% endblock content %}

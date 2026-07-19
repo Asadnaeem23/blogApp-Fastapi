@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+jinja2
+sqlalchemy
+email-validator
+aiosqlite
+pwdlib[argon2]
+pyjwt
+pydantic-settings
+python-multipart
+asyncpg
